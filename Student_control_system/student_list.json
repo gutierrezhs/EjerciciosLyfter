@@ -1,0 +1,47 @@
+[
+    {
+        "name": "juan",
+        "last_name": "perez",
+        "section": "12a",
+        "spanish_grade": 90,
+        "english_grade": 90,
+        "social_grade": 90,
+        "science_grade": 90
+    },
+    {
+        "name": "herman",
+        "last_name": "carmona",
+        "section": "12f",
+        "spanish_grade": 100,
+        "english_grade": 100,
+        "social_grade": 100,
+        "science_grade": 100
+    },
+    {
+        "name": "isabel",
+        "last_name": "ruiz",
+        "section": "12d",
+        "spanish_grade": 80,
+        "english_grade": 80,
+        "social_grade": 80,
+        "science_grade": 80
+    },
+    {
+        "name": "irma",
+        "last_name": "jimenez",
+        "section": "12f",
+        "spanish_grade": 70,
+        "english_grade": 70,
+        "social_grade": 70,
+        "science_grade": 70
+    },
+    {
+        "name": "pepito",
+        "last_name": "pereira",
+        "section": "12a",
+        "spanish_grade": 99,
+        "english_grade": 99,
+        "social_grade": 99,
+        "science_grade": 99
+    }
+]
