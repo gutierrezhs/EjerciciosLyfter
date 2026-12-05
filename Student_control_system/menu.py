@@ -51,6 +51,8 @@ def menu(JSON_STUDENTS_LIST):
                         break
                     case '0':
                         exit()
+                    case _:
+                        print('\tThe option is not valid. Please try again.')
         except ValueError as ex:
             print("-"*40)
             print(f"\t{ex}")

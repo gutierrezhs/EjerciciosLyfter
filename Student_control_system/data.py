@@ -43,12 +43,12 @@ def import_csv():
             if os.stat(CSV_STUDENTS_LIST).st_size == 0:
                 print('\tThe file to be imported is empty.')
             else:
-                for fila in data:
-                    fila["spanish_grade"] = int(fila["spanish_grade"]) 
-                    fila["english_grade"] = int(fila["english_grade"]) 
-                    fila["social_grade"] = int(fila["social_grade"]) 
-                    fila["science_grade"] = int(fila["science_grade"]) 
-                    students_list.append(fila)
+                for row in data:
+                    row["spanish_grade"] = int(row["spanish_grade"]) 
+                    row["english_grade"] = int(row["english_grade"]) 
+                    row["social_grade"] = int(row["social_grade"]) 
+                    row["science_grade"] = int(row["science_grade"]) 
+                    students_list.append(row)
 
         with open(JSON_STUDENTS_LIST, 'w', encoding='utf-8') as file:
             json.dump(students_list, file, indent=4)

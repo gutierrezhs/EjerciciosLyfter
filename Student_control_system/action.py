@@ -88,6 +88,9 @@ def average_grade_students(path):
     for student in list_student:
         average = (float(student["spanish_grade"]) + float(student["english_grade"]) + float(student["social_grade"]) + float(student["science_grade"]))/4
         print(f"\t{student["name"].capitalize()} {student["last_name"].capitalize()} - Grade average {average}")
+        average_total += average
+    print('-'*40)
+    print(f"\tAverage grade for all students: {average_total/len(list_student)}")
 
 def list_best_students(path):
     list_students_averages = []
@@ -103,8 +106,12 @@ def list_best_students(path):
 
     newlist = sorted(list_students_averages, key=lambda d: d['average'], reverse=True)
 
-    for i in range(3):
-        print(f"\tStudent No: {i+1} - {newlist[i]["name"]} Average: {newlist[i]["average"]}")
+    if len(newlist) < 3:
+        for i in range(len(newlist)):
+            print(f"\tStudent No: {i+1} - {newlist[i]["name"]} Average: {newlist[i]["average"]}")
+    else:
+        for i in range(3):
+            print(f"\tStudent No: {i+1} - {newlist[i]["name"]} Average: {newlist[i]["average"]}")
 
 
 def list_all_student(path):
@@ -242,10 +249,10 @@ def register_student():
     student["name"] = name
     student["last_name"] = last_name
     student["section"] = section
-    student["spanish_grade"] = int(spanish_grade)
-    student["english_grade"] = int(english_grade)
-    student["social_grade"] = int(social_grade)
-    student["science_grade"] = int(science_grade)
+    student["spanish_grade"] = float(spanish_grade)
+    student["english_grade"] = float(english_grade)
+    student["social_grade"] = float(social_grade)
+    student["science_grade"] = float(science_grade)
 
     save_student(JSON_STUDENTS_LIST, student)
 

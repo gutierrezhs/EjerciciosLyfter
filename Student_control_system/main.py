@@ -1,7 +1,7 @@
 import menu
 
-CSV_STUDENTS_LIST = 'C:/Carpeta_Principal/Cursos/Lyfter_Usuario_A_Desarrollador/EjerciciosLyfter/Python_Basics/Student_control_system/students_list.csv'
-JSON_STUDENTS_LIST = 'C:/Carpeta_Principal/Cursos/Lyfter_Usuario_A_Desarrollador/EjerciciosLyfter/Python_Basics/Student_control_system/student_list.json'
+CSV_STUDENTS_LIST = 'students_list.csv'
+JSON_STUDENTS_LIST = 'student_list.json'
 def main():
     menu.menu(JSON_STUDENTS_LIST)
 
