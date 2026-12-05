@@ -44,10 +44,10 @@ def import_csv():
                 print('\tThe file to be imported is empty.')
             else:
                 for row in data:
-                    row["spanish_grade"] = int(row["spanish_grade"]) 
-                    row["english_grade"] = int(row["english_grade"]) 
-                    row["social_grade"] = int(row["social_grade"]) 
-                    row["science_grade"] = int(row["science_grade"]) 
+                    row["spanish_grade"] = float(row["spanish_grade"]) 
+                    row["english_grade"] = float(row["english_grade"]) 
+                    row["social_grade"] = float(row["social_grade"]) 
+                    row["science_grade"] = float(row["science_grade"]) 
                     students_list.append(row)
 
         with open(JSON_STUDENTS_LIST, 'w', encoding='utf-8') as file:

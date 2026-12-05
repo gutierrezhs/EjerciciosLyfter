@@ -82,6 +82,7 @@ def delete_student():
 
 
 def average_grade_students(path):
+    average_total = 0
     print('*'*40)
     print('AVERAGE GRADE')
     list_student = load_list_student(path)
@@ -90,7 +91,8 @@ def average_grade_students(path):
         print(f"\t{student["name"].capitalize()} {student["last_name"].capitalize()} - Grade average {average}")
         average_total += average
     print('-'*40)
-    print(f"\tAverage grade for all students: {average_total/len(list_student)}")
+    print(f"\tAverage grade for all students: {average_total/len(list_student):.2f}")
+    print('-'*40)
 
 def list_best_students(path):
     list_students_averages = []

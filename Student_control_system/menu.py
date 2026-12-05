@@ -1,5 +1,6 @@
 from main import JSON_STUDENTS_LIST
-from action import register_student, list_all_student, list_best_students, average_grade_students, export_csv, import_csv, delete_student, list_student_failed
+from action import register_student, list_all_student, list_best_students, average_grade_students, delete_student, list_student_failed
+from data import export_csv, import_csv
 
 from main import JSON_STUDENTS_LIST
 def menu(JSON_STUDENTS_LIST):
