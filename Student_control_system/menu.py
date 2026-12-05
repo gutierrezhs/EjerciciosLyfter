@@ -1,3 +1,7 @@
+from main import JSON_STUDENTS_LIST
+from action import register_student, list_all_student, list_best_students, average_grade_students, export_csv, import_csv, delete_student, list_student_failed
+
+from main import JSON_STUDENTS_LIST
 def menu(JSON_STUDENTS_LIST):
     option = 'x'
     another_student = True   

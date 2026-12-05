@@ -1,7 +1,7 @@
-import re
 import json
 import csv
 import os
+from main import CSV_STUDENTS_LIST, JSON_STUDENTS_LIST
 
 def save_student(path, data):
     route = os.path.exists(path)  
