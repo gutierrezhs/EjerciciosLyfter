@@ -1,5 +1,5 @@
-from Student_control_system.actions import register_student, list_all_student, list_best_students, average_grade_students, delete_student, list_student_failed
 from data import export_csv, import_csv
+from actions import register_student, list_all_student, list_best_students, list_student_failed, average_grade_students, delete_student
 
 
 def menu(students_list):
