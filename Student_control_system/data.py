@@ -1,42 +1,15 @@
-import json
 import csv
 import os
-from main import CSV_STUDENTS_LIST, JSON_STUDENTS_LIST
 
-def save_student(path, data):
-    route = os.path.exists(path)  
-    try: 
-        if route:
-            with open(path, "r", encoding="utf-8") as file:
-                list_student = json.load(file)
-                list_student.append(data)
-        
-            with open(path, "w", encoding="utf-8") as file:
-             json.dump(list_student, file, indent = 4)
-        else:
-            list_student = []
-            list_student.append(data)
-            with open(path, "w", encoding="utf-8") as file:
-                json.dump(list_student, file, indent = 4)
-    except FileNotFoundError:
-        raise FileNotFoundError("\tAn error has occurred; the file does not exist.")
+CSV_STUDENTS_LIST = 'students_list.csv'
+  
 
-    print('\n\n')
-    print('The record was saved successfully.')
-
-def load_list_student(path):
-    try:
-        with open(path, "r", encoding="utf-8") as file:
-            list_student = json.load(file)
-
-        return(list_student)
-    except FileNotFoundError:
-        raise FileNotFoundError("\tAn error has occurred; the file does not exist.")
-      
-def import_csv():
-    students_list = []
+#Case 6: Import to CSV files     
+def import_csv(students_list):
     print('*'*40)
     print('IMPORT CSV')
+    if not students_list:
+        raise ValueError('\tThere are no students registered.')
     try:
         with open(CSV_STUDENTS_LIST, 'r', encoding='utf-8') as file:
             data = csv.DictReader(file)
@@ -50,27 +23,25 @@ def import_csv():
                     row["science_grade"] = float(row["science_grade"]) 
                     students_list.append(row)
 
-        with open(JSON_STUDENTS_LIST, 'w', encoding='utf-8') as file:
-            json.dump(students_list, file, indent=4)
-
         print('-'*40)
         print('\n\tThe file has been imported successfully.')
             
     except FileNotFoundError:
         print("\tAn error has occurred; the file does not exist.")
 
-
-def export_csv(path):
+#Case 5: Export to CSV files
+def export_csv(students_list):
     print('*'*40)
     print('EXPORT CSV')
 
-    list_student = load_list_student(path)
+    if not students_list:
+        raise ValueError('\tThe record is empty. There are no students to export.')
 
     with open (CSV_STUDENTS_LIST, 'w', encoding='utf-8', newline='') as file:
-        headers = list_student[0].keys()
+        headers = students_list[0].keys()
         writer = csv.DictWriter(file, fieldnames=headers)
         writer.writeheader()       
-        writer.writerows(list_student)
+        writer.writerows(students_list)
 
     print("\tThe list of students was exported successfully.")
 
