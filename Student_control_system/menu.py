@@ -1,9 +1,8 @@
-from main import JSON_STUDENTS_LIST
-from action import register_student, list_all_student, list_best_students, average_grade_students, delete_student, list_student_failed
 from data import export_csv, import_csv
+from actions import register_student, list_all_student, list_best_students, list_student_failed, average_grade_students, delete_student
 
-from main import JSON_STUDENTS_LIST
-def menu(JSON_STUDENTS_LIST):
+
+def menu(students_list):
     option = 'x'
     another_student = True   
     while option:
@@ -27,28 +26,28 @@ def menu(JSON_STUDENTS_LIST):
 
                 match(option):
                     case '1':
-                        register_student()
+                        register_student(students_list)
                         break
                     case '2':
-                        list_all_student(JSON_STUDENTS_LIST) 
+                        list_all_student(students_list) 
                         break
                     case '3':
-                        list_best_students(JSON_STUDENTS_LIST)
+                        list_best_students(students_list)
                         break
                     case '4':
-                        average_grade_students(JSON_STUDENTS_LIST)
+                        average_grade_students(students_list)
                         break
                     case '5':
-                        export_csv(JSON_STUDENTS_LIST)
+                        export_csv(students_list)
                         break
                     case '6':
-                        import_csv()
+                        import_csv(students_list)
                         break
                     case '7':
-                        delete_student()
+                        delete_student(students_list)
                         break
                     case '8':
-                        list_student_failed()
+                        list_student_failed(students_list)
                         break
                     case '0':
                         exit()

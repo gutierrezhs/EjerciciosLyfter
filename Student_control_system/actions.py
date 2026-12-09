@@ -285,4 +285,3 @@ def student_exists(name, last_name, section, students_list):
     
         return exists, position
 
-
