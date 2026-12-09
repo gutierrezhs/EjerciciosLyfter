@@ -1,27 +1,9 @@
 import menu
-students_list = [
-    {
-        "name": "juan",
-        "last_name": "perez",
-        "section": "12a",
-        "spanish_grade": 90.0,
-        "english_grade": 90.0,
-        "social_grade": 90.0,
-        "science_grade": 90.0
-    },
-    {
-        "name": "isabel",
-        "last_name": "ruiz",
-        "section": "12d",
-        "spanish_grade": 80.0,
-        "english_grade": 80.0,
-        "social_grade": 80.0,
-        "science_grade": 80.0
-    }
-]
 
+CSV_STUDENTS_LIST = 'students_list.csv'
+JSON_STUDENTS_LIST = 'student_list.json'
 def main():
-    menu.menu(students_list)
+    menu.menu(JSON_STUDENTS_LIST)
 
 if __name__ == '__main__':
     main()

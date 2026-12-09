@@ -1,8 +1,9 @@
+from main import JSON_STUDENTS_LIST
+from action import register_student, list_all_student, list_best_students, average_grade_students, delete_student, list_student_failed
 from data import export_csv, import_csv
-from actions import register_student, list_all_student, list_best_students, list_student_failed, average_grade_students, delete_student
 
-
-def menu(students_list):
+from main import JSON_STUDENTS_LIST
+def menu(JSON_STUDENTS_LIST):
     option = 'x'
     another_student = True   
     while option:
@@ -26,28 +27,28 @@ def menu(students_list):
 
                 match(option):
                     case '1':
-                        register_student(students_list)
+                        register_student()
                         break
                     case '2':
-                        list_all_student(students_list) 
+                        list_all_student(JSON_STUDENTS_LIST) 
                         break
                     case '3':
-                        list_best_students(students_list)
+                        list_best_students(JSON_STUDENTS_LIST)
                         break
                     case '4':
-                        average_grade_students(students_list)
+                        average_grade_students(JSON_STUDENTS_LIST)
                         break
                     case '5':
-                        export_csv(students_list)
+                        export_csv(JSON_STUDENTS_LIST)
                         break
                     case '6':
-                        import_csv(students_list)
+                        import_csv()
                         break
                     case '7':
-                        delete_student(students_list)
+                        delete_student()
                         break
                     case '8':
-                        list_student_failed(students_list)
+                        list_student_failed()
                         break
                     case '0':
                         exit()
