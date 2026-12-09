@@ -208,6 +208,7 @@ def delete_student(students_list):
 
 #Case 8: List of students who failed
 def list_student_failed(students_list):
+    student_failed = True
     print('*'*40)
     print('LIST FAILED STUDENT')
 
