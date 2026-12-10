@@ -223,13 +223,14 @@ def list_student_failed(students_list):
                 print(f'\t\tSpanish: {student["spanish_grade"]}')
   
             if student["english_grade"] < 60:
-                print(f'\t\tSpanish: {student["english_grade"]}')
+                print(f'\t\tEnglish: {student["english_grade"]}')
 
             if student["social_grade"] < 60:
-                print(f'\t\tSpanish: {student["social_grade"]}')
+                print(f'\t\tSocial: {student["social_grade"]}')
 
             if student["science_grade"] <60:
-                print(f'\t\tSpanish: {student["science_grade"]}')
+                print(f'\t\tScience: {student["science_grade"]}')
+            student_failed = True
         else:
             student_failed = False
 

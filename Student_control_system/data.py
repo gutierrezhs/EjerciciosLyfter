@@ -14,6 +14,7 @@ def import_csv(students_list):
             if os.stat(CSV_STUDENTS_LIST).st_size == 0:
                 print('\tThe file to be imported is empty.')
             else:
+                students_list.clear()
                 for row in data:
                     row["spanish_grade"] = float(row["spanish_grade"]) 
                     row["english_grade"] = float(row["english_grade"]) 
