@@ -208,7 +208,7 @@ def delete_student(students_list):
 
 #Case 8: List of students who failed
 def list_student_failed(students_list):
-    student_failed = True
+    student_failed = False
     print('*'*40)
     print('LIST FAILED STUDENT')
 
@@ -231,8 +231,7 @@ def list_student_failed(students_list):
             if student["science_grade"] <60:
                 print(f'\t\tScience: {student["science_grade"]}')
             student_failed = True
-        else:
-            student_failed = False
+       
 
     if not student_failed:
         print('\tNo student has any failed subjects.')
