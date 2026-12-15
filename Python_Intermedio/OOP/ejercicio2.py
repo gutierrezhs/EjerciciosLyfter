@@ -1,14 +1,14 @@
 class Bus:
-    passenger_list = []
+    
     
     def __init__(self, max_passengers):
         self.max_passengers = max_passengers
         self.current_passengers = 0
-
+        self.passenger_list = []
 
     def add_passenger(self, passenger):
         if len(self.passenger_list) < self.max_passengers:
-            self.passenger_list.append(passenger.name)
+            self.passenger_list.append(passenger)
             print('*'*40)
             print(f"{passenger.name} has boarded the bus.")
             return f"The bus is carrying {len(self.passenger_list)} passengers."
