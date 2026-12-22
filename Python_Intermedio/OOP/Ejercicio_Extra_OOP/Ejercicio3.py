@@ -6,18 +6,23 @@ class Product:
 
 class Inventory:
     def __init__(self):
-        #self.products: dict[str, Product] = {}
-        self.products = {}
+        self.products = []
 
     def add_product(self, product):
-        if product.name in self.products:
-            self.products[product.name].stock += product.stock
-        else:
-            self.products[product.name] = product
+        if not self.products:
+            self.products.append(product)
+        else: 
+            for index, item in enumerate(self.products): 
+                if product.name == item.name:  
+                    self.products[index].stock += product.stock  
+                    break  
+                else:
+                    self.products.append(product)
+                    break
 
 
     def get_product_list(self):
-        for product in self.products.values():
+        for index, product in enumerate(self.products):
             print("-"*40)
             print(f"Name: {product.name}")
             print(f"Price: {product.price}")
@@ -26,28 +31,29 @@ class Inventory:
 
     def get_calculate_total_value(self):
         total_value = 0
-        for product in self.products.values():
+        for product in self.products:
             total_value += product.price*product.stock
 
         return f"The total value of the inventory: {total_value}"
 
          
 
-product1 = Product("Mouse", 5000, 3)
-product2 = Product("Monitor", 8000, 2)
+product1 = Product("Mouse", 5000, 1)
+product2 = Product("Monitor", 8000, 1)
+product3 = Product("Mouse", 5000, 5)
 
 inventory = Inventory()
 
 inventory.add_product(product1)
+
 inventory.add_product(product2)
 
-inventory.get_product_list()
-print(inventory.get_calculate_total_value())
-
-product3 = Product("Mouse", 5000, 1)
 inventory.add_product(product3)
 
+
 inventory.get_product_list()
+
+
 print(inventory.get_calculate_total_value())
 
 
