@@ -10,22 +10,22 @@ class Shape(ABC):
 
 
     @abstractmethod
-    def get_perimeter(self):
+    def calculate_perimeter(self):
         pass
     @abstractmethod
-    def get_area(self):
+    def calculate_area(self):
         pass
 
 #Area of ​​the circle (A = pi r^2), perimeter P = 2 × π × r
 class Circle(Shape):
-    def get_perimeter(self):
+    def calculate_perimeter(self):
         if not self.args or len(self.args) >= 2:
             raise ValueError("You must enter the radius of the circle.") 
         perimeter = 2 * pi * self.args[0]
         return(f"Circle Perimeter: {perimeter:.2f}") 
 
 
-    def get_area(self):
+    def calculate_area(self):
         if not self.args or len(self.args) >= 2:
             raise ValueError("You must enter the radius of the circle.") 
         area = pi * self.args[0]
@@ -35,11 +35,11 @@ class Circle(Shape):
 #Area (A = L^2), perimeter P = 4*L
 class Square(Shape):
     
-    def get_perimeter(self):
+    def calculate_perimeter(self):
         if not self.args or len(self.args) >= 2:
             raise ValueError("You must enter one of its sides") 
         return (f"Square Perimeter: {self.args[0]*4} ")
-    def get_area(self):
+    def calculate_area(self):
         if not self.args or len(self.args) >= 2:
             raise ValueError("You must enter one of its sides") 
         return (f"Square Area: {self.args[0]**2} ")
@@ -47,13 +47,13 @@ class Square(Shape):
 
 #Area (A = b * h), perimeter (P = 2b + 2h)
 class Rectangle(Shape):
-    def get_perimeter(self):
+    def calculate_perimeter(self):
         if not self.args or len(self.args) != 2:
             raise ValueError("You must enter the base and height.")
         return (f"Rectangle Perimeter: {2*self.args[0] + 2*self.args[1] } ")
 
 
-    def get_area(self):
+    def calculate_area(self):
         if not self.args or len(self.args) != 2:
             raise ValueError("You must enter the base and height.") 
         return (f"Rectangle Perimeter: {self.args[0]*self.args[1]} ")
@@ -62,14 +62,14 @@ try:
     circle = Circle(2)
     square = Square(2)
     rectangle = Rectangle(250,300)
-    print(circle.get_perimeter())
-    print(circle.get_area())
+    print(circle.calculate_perimeter())
+    print(circle.calculate_area())
 
-    print(square.get_perimeter())
-    print(square.get_area())
+    print(square.calculate_perimeter())
+    print(square.calculate_area())
 
-    print(rectangle.get_perimeter())
-    print(rectangle.get_area())
+    print(rectangle.calculate_perimeter())
+    print(rectangle.calculate_area())
 
 except ValueError as e:
     print(e)

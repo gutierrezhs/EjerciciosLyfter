@@ -11,18 +11,18 @@ class Inventory:
     def add_product(self, product):
         if not self.products:
             self.products.append(product)
-        else: 
-            for index, item in enumerate(self.products): 
-                if product.name == item.name:  
-                    self.products[index].stock += product.stock  
-                    break  
-                else:
-                    self.products.append(product)
-                    break
+        else:
+            for item in self.products:
+                if item.name == product.name:
+                    item.stock += product.stock
+                    return
 
+            self.products.append(product)
+
+        
 
     def get_product_list(self):
-        for index, product in enumerate(self.products):
+        for product in self.products:
             print("-"*40)
             print(f"Name: {product.name}")
             print(f"Price: {product.price}")
@@ -40,15 +40,21 @@ class Inventory:
 
 product1 = Product("Mouse", 5000, 1)
 product2 = Product("Monitor", 8000, 1)
-product3 = Product("Mouse", 5000, 5)
+product3 = Product("Teclado", 400, 1)
+product4 = Product("Mouse", 5000, 1)
+product5 = Product("Monitor", 8000, 1)
+product6 = Product("Teclado", 400, 1)
+
 
 inventory = Inventory()
 
 inventory.add_product(product1)
 
 inventory.add_product(product2)
-
 inventory.add_product(product3)
+inventory.add_product(product4)
+inventory.add_product(product5)
+inventory.add_product(product6)
 
 
 inventory.get_product_list()

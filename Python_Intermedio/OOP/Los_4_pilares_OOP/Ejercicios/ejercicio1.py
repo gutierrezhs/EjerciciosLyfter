@@ -24,12 +24,11 @@ class SavingsAccount(BankAccount):
         self.min_balance = min_balance
         self._withdraw = 0
 
-    
     def withdraw_money(self, amount):
         self._withdraw = self._balance - amount
 
         if self._withdraw < self.min_balance:
-            raise ValueError(f"You cannot withdraw {amount} money; your minimum balance must be {self.min_balance}.")
+            raise ValueError(f"You cannot withdraw {amount} money; your minimum balance must be {self.min_balance}")
 
         super().withdraw_money(amount)
 
