@@ -56,7 +56,7 @@ class Rectangle(Shape):
     def calculate_area(self):
         if not self.args or len(self.args) != 2:
             raise ValueError("You must enter the base and height.") 
-        return (f"Rectangle Perimeter: {self.args[0]*self.args[1]} ")
+        return (f"Rectangle Area: {self.args[0]*self.args[1]} ")
 
 try:
     circle = Circle(2)
