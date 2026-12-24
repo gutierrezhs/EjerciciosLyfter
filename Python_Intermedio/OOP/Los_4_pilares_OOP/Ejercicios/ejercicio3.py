@@ -13,7 +13,7 @@ class Phone:
         self.number = number
 
     def call(self, destination):
-        return f"Calling From {self.number} a {destination}..."
+        return f"Calling From {self.number} to {destination}..."
 
 
 class Camera:
@@ -22,7 +22,7 @@ class Camera:
         self.megapixels = megapixels
 
     def take_photo(self) -> str:
-        return f"photo taken with {self.megapixels} MP."
+        return f"Photo taken with {self.megapixels} MP."
 
 
 class Smartphone(Phone, Camera):
@@ -30,12 +30,12 @@ class Smartphone(Phone, Camera):
         super().__init__(number=number, megapixels=megapixels)
         self.model = model
 
-    def token(self):
+    def card(self):
         return f"{self.model} | Tel: {self.number} | Camera: {self.megapixels} MP"
 
 
 cellular = Smartphone(model="Pixel 10", number="555-0199", megapixels=50)
-print(cellular.token())
+print(cellular.card())
 print(cellular.call("Ana"))
 print(cellular.take_photo())
 
