@@ -1,15 +1,16 @@
 class BankAccount:
     def __init__(self, balance):
         self._balance = balance
+        if balance <=0:
+            raise ValueError("The balance must be greater than 0")
 
     def deposit_money(self, amount):
         if amount <=0:
             raise ValueError("The amount to be deposited must be greater than zero.")
         self._balance += amount
-        return self._balance
 
     def withdraw_money(self, amount):
-        if self._balance <= 0:
+        if amount <= 0:
             raise ValueError("The amount to be withdrawn must be greater than zero.")
         if amount > self._balance:
             raise ValueError("Insufficient funds")
@@ -24,26 +25,28 @@ class SavingsAccount(BankAccount):
         self.min_balance = min_balance
         self._withdraw = 0
 
-    def withdraw_money(self, amount):
-        self._withdraw = self._balance - amount
+        if min_balance <= 0:
+            raise ValueError("The minimum balance must be greater than 0.")
 
-        if self._withdraw < self.min_balance:
+    def withdraw_money(self, amount):
+        self._balance_differential = self._balance - amount
+        
+        if self._balance_differential < self.min_balance:
             raise ValueError(f"You cannot withdraw {amount} money; your minimum balance must be {self.min_balance}")
 
         super().withdraw_money(amount)
 
-account1 = SavingsAccount(500, 100)
 try:
-    account1.deposit_money(5000)
-    account1.get_balance()
+    account1 = SavingsAccount(400, 100)
+    if account1:
+        account1.deposit_money(300)
+        account1.get_balance()
 
-    account1.withdraw_money(200)
-    account1.get_balance()
-    account1.withdraw_money(4000)
-    account1.get_balance()
-    account1.withdraw_money(3800)
-    account1.get_balance()
+        account1.withdraw_money(5000)
+        account1.get_balance()
+        account1.withdraw_money(0)
+        account1.get_balance()
+        account1.withdraw_money(0)
+        account1.get_balance()
 except ValueError as e:
     print(e)
-finally:
-    account1.get_balance()

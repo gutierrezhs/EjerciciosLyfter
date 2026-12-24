@@ -2,74 +2,60 @@ from abc import ABC, abstractmethod
 from math import pi
 
 class Shape(ABC):
-    def __init__(self, *args):
-        self.args = args
-        for number in args:
-            if number < 0:
-                raise ValueError("There is a negative value; the values ​​must be positive.")
+    def validate_positive(self, value, name):
+        if value <= 0:
+            raise ValueError(f"The parameter {name} must be greater than zero. Received: {value}")
 
-
-    @abstractmethod
-    def calculate_perimeter(self):
-        pass
     @abstractmethod
     def calculate_area(self):
         pass
 
-#Area of ​​the circle (A = pi r^2), perimeter P = 2 × π × r
+    @abstractmethod
+    def calculate_perimeter(self):
+        pass
+
 class Circle(Shape):
-    def calculate_perimeter(self):
-        if not self.args or len(self.args) >= 2:
-            raise ValueError("You must enter the radius of the circle.") 
-        perimeter = 2 * pi * self.args[0]
-        return(f"Circle Perimeter: {perimeter:.2f}") 
-
+    def __init__(self, radius):
+        self.validate_positive(radius, "radius")
+        self.radius = radius
 
     def calculate_area(self):
-        if not self.args or len(self.args) >= 2:
-            raise ValueError("You must enter the radius of the circle.") 
-        area = pi * self.args[0]
-        return (f"Circle Area: {area:.2f}") 
+        return pi * (self.radius ** 2)
 
-
-#Area (A = L^2), perimeter P = 4*L
-class Square(Shape):
-    
     def calculate_perimeter(self):
-        if not self.args or len(self.args) >= 2:
-            raise ValueError("You must enter one of its sides") 
-        return (f"Square Perimeter: {self.args[0]*4} ")
-    def calculate_area(self):
-        if not self.args or len(self.args) >= 2:
-            raise ValueError("You must enter one of its sides") 
-        return (f"Square Area: {self.args[0]**2} ")
+        return 2 * pi * self.radius
 
-
-#Area (A = b * h), perimeter (P = 2b + 2h)
 class Rectangle(Shape):
-    def calculate_perimeter(self):
-        if not self.args or len(self.args) != 2:
-            raise ValueError("You must enter the base and height.")
-        return (f"Rectangle Perimeter: {2*self.args[0] + 2*self.args[1] } ")
-
+    def __init__(self, width, height):
+        self.validate_positive(width, "width")
+        self.validate_positive(height, "height")
+        self.width = width
+        self.height = height
 
     def calculate_area(self):
-        if not self.args or len(self.args) != 2:
-            raise ValueError("You must enter the base and height.") 
-        return (f"Rectangle Perimeter: {self.args[0]*self.args[1]} ")
+        return self.width * self.height
 
-try:
-    circle = Circle(2)
-    square = Square(2)
-    rectangle = Rectangle(250,300)
-    print(circle.calculate_perimeter())
-    print(circle.calculate_area())
+    def calculate_perimeter(self):
+        return 2 * (self.width + self.height)
 
-    print(square.calculate_perimeter())
-    print(square.calculate_area())
+class Square(Rectangle):
+    def __init__(self, side):
+        super().__init__(side, side)
 
-    print(rectangle.calculate_perimeter())
-    print(rectangle.calculate_area())
 
-except ValueError as e:
-    print(e)
+if __name__ == "__main__":
+    try:
+        circle = Circle(5)
+        print(f"Círcle -> Area: {circle.calculate_area():.2f}")
+        print(f"Círcle -> Perimeter: {circle.calculate_perimeter():.2f}")
+
+        rectangle = Rectangle(5, 4)
+        print(f"Rectangle -> Area: {rectangle.calculate_area():.2f}")
+        print(f"Rectangle -> Perimeter: {rectangle.calculate_perimeter():.2f}")
+        
+        square = Square(5)
+        print(f"Square -> Area: {square.calculate_area():.2f}")
+        print(f"Square -> Perimeter: {square.calculate_perimeter():.2f}")
+    except ValueError as e:
+        print(f"Error: {e}")
+
