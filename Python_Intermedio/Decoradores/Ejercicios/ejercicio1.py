@@ -2,13 +2,16 @@
 
 def print_parameters(func):
     def wrapper(number1, number2):
-        print(f"The parameters are {number1} and {number2}")
-        func(number1, number2)
+        print(f"[{func.__name__}] parameters: ({number1} y {number2})")
+        result = func(number1, number2)
+        print(f"[{func.__name__}] returning: {result!r}")
+        return result
     return wrapper
 
 @print_parameters
-def add(number1, number2):
-    print(f"The sum of {number1} and {number2} is: {number1+number2}")
+def calculate_add(number1, number2):
+    sum_number = number1 + number2
+    return (f"The sum of {number1} and {number2} is: {sum_number}")
 
 
-add(5,4)
+calculate_add(5,4)

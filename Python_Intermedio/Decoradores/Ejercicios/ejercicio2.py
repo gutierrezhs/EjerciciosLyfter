@@ -3,8 +3,9 @@
 def validate_number(func):
     def wrapper(*args):
         for value in args:
-            if not isinstance(value, (int, float)) or not isinstance(value, bool):
-                raise ValueError("One of the values ​​is not a number.")
+            if not isinstance(value, (int, float)) or isinstance(value, bool):
+                    raise ValueError(f"The value '​​{value}' is not a number.")
+                
         func(*args)
     return wrapper
 @validate_number
@@ -12,6 +13,6 @@ def numbers(*args):
     for value in args:
         print(value)
 try:
-    numbers(1,2,4,5,6,7,4.5,False)
+    numbers(1,2,4,"a",5,6,7,4.5)
 except ValueError as ex:
     print(ex)
